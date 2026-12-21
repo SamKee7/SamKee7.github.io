@@ -3,107 +3,423 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sam Kee</title>
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #f5f5f5;
-      color: #222;
-    }
-
-    .container {
-      max-width: 850px;
-      margin: 60px auto;
-      background: white;
-      padding: 50px;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    }
-
-    .profile {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .profile img {
-      width: 180px;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 50%;
-    }
-
-    h1 {
-      margin-bottom: 5px;
-      font-size: 42px;
-    }
-
-    h2 {
-      margin-top: 35px;
-    }
-
-    .subtitle {
-      font-size: 20px;
-      color: #555;
-    }
-
-    p {
-      line-height: 1.6;
-      font-size: 17px;
-    }
-
-    a {
-      color: #222;
-    }
-  </style>
+  <title>Sam Kee — Biomedical Engineering &amp; Machine Learning</title>
+  <meta name="description" content="Sam Kee — Biomedical Engineering student exploring computational neuroscience, medical imaging, deep learning, and art.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-  <div class="container">
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Sam Kee</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#art">Art &amp; Sound</a>
+        <a class="nav-email" href="mailto:samuel.b.kee@gmail.com">Email</a>
+      </div>
+    </nav>
+  </header>
 
-    <div class="profile">
-      <img src="profile.jpg" alt="Professional photo of Sam Kee">
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="assets/art-gits-brain-banner.jpg" alt="">
+        <div class="hero-scrim"></div>
+      </div>
+      <canvas id="neural-canvas" aria-hidden="true"></canvas>
 
-      <div>
-        <h1>Sam Kee</h1>
-
-        <div class="subtitle">
-          Biomedical Engineering Student | Neuroscience & Biomedical Engineering
+      <div class="container hero-content">
+        <div class="portrait-wrap">
+          <img src="profile.jpg" alt="Portrait of Sam Kee" width="160" height="160">
         </div>
 
-        <p>
-          <strong>Contact:</strong>
-          <a href="mailto:YOUR_EMAIL@uiowa.edu">samuel-kee@uiowa.edu</a>
-        </p>
+        <div class="hero-text">
+          <p class="eyebrow mono">Biomedical Engineering · Computational Neuroscience · Deep Learning</p>
+          <h1>Sam Kee</h1>
+          <p class="hero-lead">
+            Building mathematical and deep learning tools to better understand biological systems, medical imaging, and the mind.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore Projects</a>
+            <a class="btn btn-ghost" href="mailto:samuel.b.kee@gmail.com">samuel.b.kee@gmail.com</a>
+            <a class="btn btn-ghost" href="https://github.com/SamKee7" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Current Exploration -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono section-kicker">01 / About</span>
+          <h2>Questions Between Biology &amp; Computation</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I am a Biomedical Engineering student at the University of Iowa (4.00 GPA) drawn to the intersection of
+              <strong>neuroscience</strong>, <strong>machine learning</strong>, <strong>pharmacology</strong>, and
+              <strong>medical imaging</strong>.
+            </p>
+            <p>
+              Outside of classes and lab work, I am fascinated by perception, belief, memory, learning, decision-making,
+              consciousness, and how rigorous quantitative models can make complex living systems clearer.
+            </p>
+          </div>
+
+          <aside class="focus-card">
+            <div class="status-pill mono">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Current Exploration
+            </div>
+            <h3>Precision Psychiatry (BME + Deep Learning)</h3>
+            <p>
+              Exploring how quantitative bioimaging, physiological time-series dynamics, and modern deep learning
+              can help bridge the gap between biology and computational modeling in mental health.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono section-kicker">02 / Selected Work</span>
+          <h2>Interactive Projects</h2>
+          <p class="section-sub">Drag the MRI reconstruction slider or toggle app frames to inspect the outputs directly.</p>
+        </div>
+
+        <!-- Project 1: MRI Reconstruction (Featured Interactive Slider) -->
+        <article class="project-card project-featured">
+          <div class="project-media mri-module">
+            <div class="mri-toolbar" role="tablist" aria-label="MRI comparison mode">
+              <button class="mode-btn is-active" type="button" role="tab" aria-selected="true" data-mri-mode="us-vs-recon">
+                Undersampled vs. Recon
+              </button>
+              <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mri-mode="recon-vs-gt">
+                Recon vs. Ground Truth
+              </button>
+              <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mri-mode="triple">
+                3-Panel View
+              </button>
+            </div>
+
+            <!-- Interactive Wipe Compare -->
+            <div class="compare-stage" id="mri-compare" style="--split: 50%;">
+              <img class="compare-img compare-base" id="mri-img-right" src="assets/mri-recon.jpg" alt="Diffusion model reconstructed knee MRI slice">
+              <div class="compare-overlay">
+                <img class="compare-img compare-top" id="mri-img-left" src="assets/mri-undersampled.png" alt="Undersampled blurry knee MRI input">
+              </div>
+              <div class="compare-divider" aria-hidden="true">
+                <span class="compare-handle">⇄</span>
+              </div>
+              <span class="compare-label label-left mono" id="mri-label-left">Undersampled</span>
+              <span class="compare-label label-right mono" id="mri-label-right">Diffusion Recon</span>
+              <input class="compare-range" id="mri-slider" type="range" min="0" max="100" value="50" aria-label="Drag to compare MRI images">
+            </div>
+
+            <!-- 3-Panel View -->
+            <div class="mri-triple" id="mri-triple" hidden>
+              <figure>
+                <img src="assets/mri-undersampled.png" alt="Undersampled fastMRI knee input">
+                <figcaption class="mono">Undersampled Input</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/mri-recon.jpg" alt="Score-based diffusion MRI reconstruction">
+                <figcaption class="mono">Diffusion Recon</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/mri-ground-truth.jpg" alt="Ground truth reference knee MRI slice">
+                <figcaption class="mono">Ground Truth</figcaption>
+              </figure>
+            </div>
+
+            <p class="media-caption mono">fastMRI single-coil knee benchmark · recon_file1001541_slice023</p>
+          </div>
+
+          <div class="project-body">
+            <span class="mono project-meta">2025 · Multiparametric Quantitative MRI Group</span>
+            <h3>Score-Based Diffusion Models for Accelerated MRI Reconstruction</h3>
+            <p>
+              Engineered and tuned score-based diffusion models in PyTorch on NVIDIA A100 HPC nodes to reconstruct
+              sharp diagnostic-quality images from undersampled k-space MRI data on the fastMRI benchmark.
+            </p>
+            <ul class="project-points">
+              <li>Built reproducible preprocessing, profiling, and validation pipelines on single-coil fastMRI data.</li>
+              <li>Designed systematic hyperparameter and model-selection runs analyzing convergence, loss scaling, and likelihood weighting.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">PyTorch</span>
+              <span class="tag">Diffusion Models</span>
+              <span class="tag">fastMRI</span>
+              <span class="tag">Numerical Optimization</span>
+              <span class="tag">A100 HPC</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Secondary Projects Row -->
+        <div class="projects-grid">
+          <!-- Project 2: FastAI -->
+          <article class="project-card project-fastai">
+            <div class="fastai-showcase">
+              <div class="phone-frame">
+                <button class="phone-screen-btn" type="button" id="fastai-zoom-btn" aria-label="Enlarge FastAI screenshot">
+                  <img id="fastai-img" src="assets/fastai-good.jpg" alt="FastAI Toe-Off Analysis showing optimal sprint form metrics">
+                </button>
+              </div>
+              <div class="fastai-controls">
+                <div class="fastai-tabs" role="tablist" aria-label="FastAI screen selector">
+                  <button class="mode-btn is-active" type="button" role="tab" aria-selected="true" data-fastai-frame="good">
+                    Optimal Form
+                  </button>
+                  <button class="mode-btn" type="button" role="tab" aria-selected="false" data-fastai-frame="diag">
+                    Form Diagnostics
+                  </button>
+                </div>
+                <div class="fastai-readout mono" id="fastai-readout">
+                  <div class="readout-row"><span>Front Knee Lift</span><strong class="status-good">108.3° · GOOD</strong></div>
+                  <div class="readout-row"><span>Torso Angle</span><strong class="status-good">-73.7° · GOOD</strong></div>
+                  <div class="readout-row"><span>Back Side Hip</span><strong class="status-good">154.5° · GOOD</strong></div>
+                  <div class="readout-row"><span>Front Arm</span><strong class="status-good">74.0° · GOOD</strong></div>
+                </div>
+                <p class="fastai-hint mono">Click phone screen to enlarge</p>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="mono project-meta">2024 · End-to-End Application</span>
+              <h3>FastAI — Sprint Biomechanics Analysis</h3>
+              <p>
+                Built an end-to-end iOS and cloud application applying computer vision pose estimation to sprint video,
+                scoring joint kinematics and posture frame-by-frame.
+              </p>
+              <ul class="project-points">
+                <li>Modular Swift frontend paired with a Node.js backend and structured data pipelines.</li>
+                <li>Deployed scalable cloud inference using Modal AI for production-style mobile workflows.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Swift</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Pose Estimation</span>
+                <span class="tag">Modal AI</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Shirley Ryan AbilityLab -->
+          <article class="project-card project-compact">
+            <div class="compact-visual" aria-hidden="true">
+              <div class="signal-card mono">
+                <div class="signal-line"><span>POLICY_LEARNING</span><span class="accent">RL + IL</span></div>
+                <div class="signal-bars">
+                  <span style="height: 36%;"></span>
+                  <span style="height: 58%;"></span>
+                  <span style="height: 44%;"></span>
+                  <span style="height: 76%;"></span>
+                  <span style="height: 62%;"></span>
+                  <span style="height: 92%;"></span>
+                  <span style="height: 70%;"></span>
+                  <span style="height: 85%;"></span>
+                </div>
+                <div class="signal-line muted"><span>DISTILLATION</span><span>COMPRESS &amp; TRANSFER</span></div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <span class="mono project-meta">2026 · Shirley Ryan AbilityLab, ARMS Lab</span>
+              <h3>Biomechanical Control &amp; Knowledge Distillation</h3>
+              <p>
+                Developed reinforcement learning and imitation learning models for biomechanical control tasks across the
+                full ML lifecycle inside a clinical engineering research group.
+              </p>
+              <ul class="project-points">
+                <li>Investigated knowledge distillation to compress policy architectures, boost inference efficiency, and transfer learned control across tasks.</li>
+                <li>Translated experimental goals into modular Python/PyTorch workflows and communicated findings across interdisciplinary teams.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">PyTorch</span>
+                <span class="tag">Reinforcement Learning</span>
+                <span class="tag">Imitation Learning</span>
+                <span class="tag">Knowledge Distillation</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono section-kicker">03 / Background</span>
+          <h2>Experience &amp; Education</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date mono">May 2026 – Jul 2026</div>
+            <div class="timeline-body">
+              <h3>Research Intern — Shirley Ryan AbilityLab (ARMS Lab)</h3>
+              <p class="timeline-loc">Chicago, IL</p>
+              <p>Biomechanical control modeling using reinforcement learning, imitation learning, and knowledge distillation in Python/PyTorch.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date mono">Aug 2025 – Mar 2026</div>
+            <div class="timeline-body">
+              <h3>Undergraduate Research Assistant — Multiparametric Quantitative MRI Group</h3>
+              <p class="timeline-loc">University of Iowa · Iowa City, IA (PI: Dr. Xi Peng)</p>
+              <p>Score-based diffusion models for quantitative MRI reconstruction on fastMRI using containerized NVIDIA A100 HPC workflows.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date mono">Expected May 2029</div>
+            <div class="timeline-body">
+              <h3>B.S. in Biomedical Engineering — University of Iowa</h3>
+              <p class="timeline-loc">Iowa City, IA · GPA: 4.00 / 4.00</p>
+              <p>Relevant coursework: Matrix Algebra, Engineering Computing (C++/MATLAB), Differential Equations, Analog Circuits. Certified in CITI Human Subjects Research.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-strip">
+          <span class="mono skills-label">Core Stack</span>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">JAX</span>
+            <span class="tag">C++</span>
+            <span class="tag">R</span>
+            <span class="tag">MATLAB</span>
+            <span class="tag">JavaScript / Node.js</span>
+            <span class="tag">Swift</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Git</span>
+            <span class="tag">Docker</span>
+            <span class="tag">AWS</span>
+            <span class="tag">Modal AI</span>
+            <span class="tag">EMG / EEG</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Art & Sound -->
+    <section id="art" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono section-kicker">04 / Curated Influences</span>
+          <h2>Art, Film &amp; Sound I Like</h2>
+          <p class="section-sub">Cybernetics, consciousness, atmosphere, and industrial sound that inspire how I think about machines and minds. Click any piece to enlarge.</p>
+        </div>
+
+        <div class="art-grid">
+          <figure class="art-tile art-banner">
+            <button type="button" class="art-btn" data-lightbox-index="0" aria-label="Open Ghost in the Shell brain wireframe artwork">
+              <img src="assets/art-gits-brain-banner.jpg" alt="Translucent 3D wireframe brain with quote from Ghost in the Shell">
+              <span class="art-overlay">
+                <strong class="art-title">Ghost in the Shell — Neural Wireframe</strong>
+                <span class="mono art-meta">Film Visual · “what we see now is like a dim image in a mirror”</span>
+              </span>
+            </button>
+          </figure>
+
+          <figure class="art-tile art-half">
+            <button type="button" class="art-btn" data-lightbox-index="2" aria-label="Open Ghost in the Shell neural interface still">
+              <img src="assets/art-gits-interface.jpg" alt="Anime still depicting a neural interface connection">
+              <span class="art-overlay">
+                <strong class="art-title">Neural Interface</strong>
+                <span class="mono art-meta">Ghost in the Shell (1995) · Production Still</span>
+              </span>
+            </button>
+          </figure>
+
+          <figure class="art-tile art-half">
+            <button type="button" class="art-btn" data-lightbox-index="3" aria-label="Open Ghost in the Shell mechanical skull still">
+              <img src="assets/art-gits-shell.jpg" alt="Anime still showing a mechanical cybernetic shell opening">
+              <span class="art-overlay">
+                <strong class="art-title">Opening the Shell</strong>
+                <span class="mono art-meta">Ghost in the Shell (1995) · Production Still</span>
+              </span>
+            </button>
+          </figure>
+
+          <figure class="art-tile art-third">
+            <button type="button" class="art-btn" data-lightbox-index="1" aria-label="Open Ghost in the Shell poster">
+              <img src="assets/art-gits-poster.jpg" alt="Ghost in the Shell stylized cybernetic poster art">
+              <span class="art-overlay">
+                <strong class="art-title">Ghost in the Shell</strong>
+                <span class="mono art-meta">Illustrated Poster · Cybernetics &amp; Identity</span>
+              </span>
+            </button>
+          </figure>
+
+          <figure class="art-tile art-third">
+            <button type="button" class="art-btn" data-lightbox-index="4" aria-label="Open Fear Factory Soul of a New Machine album cover">
+              <img src="assets/art-fear-factory.jpg" alt="Fear Factory — Soul of a New Machine album cover">
+              <span class="art-overlay">
+                <strong class="art-title">Soul of a New Machine</strong>
+                <span class="mono art-meta">Fear Factory · Album (1992)</span>
+              </span>
+            </button>
+          </figure>
+
+          <figure class="art-tile art-third">
+            <button type="button" class="art-btn" data-lightbox-index="5" aria-label="Open Mgla Exercises in Futility album cover">
+              <img src="assets/art-mgla.jpg" alt="Mgla — Exercises in Futility album cover">
+              <span class="art-overlay">
+                <strong class="art-title">Exercises in Futility</strong>
+                <span class="mono art-meta">Mgła · Album (2015)</span>
+              </span>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="mono">© <span id="year">2026</span> Sam Kee</p>
+      <div class="footer-links">
+        <a href="mailto:samuel.b.kee@gmail.com">samuel.b.kee@gmail.com</a>
+        <a href="https://github.com/SamKee7" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#top">Back to top ↑</a>
       </div>
     </div>
+  </footer>
 
-    <h2>Personal Brand</h2>
-
-    <p>
-      I am studying biomedical engineering.
-    </p>
-
-    <h2>Fields of Interest</h2>
-
-    <p>
-      My primary research interests are neuroscience, machine learning, 
-      pharmacology, computer science, and neural engineering. I am
-      particularly interested in perception, belief, memory, learning, consciousness,
-      decision-making, and neuropsychopharmacology.
-    </p>
-
-    <h2>Career Aspirations</h2>
-
-    <p>
-      I plan to study and research AI, biomedical engineering, and neuroscience with the
-      long-term goal of contributing to precision medicine and understanding of neural networks.
-    </p>
-
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image viewer">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous image">‹</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-meta">
+        <p id="lightbox-caption"></p>
+        <span class="mono" id="lightbox-sub"></span>
+      </div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next image">›</button>
   </div>
 
+  <script src="script.js"></script>
 </body>
 </html>
