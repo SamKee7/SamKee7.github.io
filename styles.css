@@ -157,16 +157,16 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  opacity: 0.42;
-  filter: saturate(0.8) contrast(1.1);
+  opacity: 0.72;
+  filter: saturate(0.88) contrast(1.12);
 }
 
 .hero-scrim {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 20% 50%, rgba(8, 10, 14, 0.35), rgba(8, 10, 14, 0.92) 70%),
-    linear-gradient(180deg, rgba(8, 10, 14, 0.55) 0%, rgba(8, 10, 14, 0.35) 45%, var(--bg) 100%);
+    linear-gradient(90deg, rgba(8, 10, 14, 0.88) 0%, rgba(8, 10, 14, 0.72) 48%, rgba(8, 10, 14, 0.14) 84%, rgba(8, 10, 14, 0.25) 100%),
+    linear-gradient(180deg, rgba(8, 10, 14, 0.45) 0%, rgba(8, 10, 14, 0.18) 50%, var(--bg) 100%);
 }
 
 #neural-canvas {
@@ -766,7 +766,7 @@ a {
 /* Art Gallery */
 .art-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(12, 1fr);
   gap: 1rem;
 }
 
@@ -780,17 +780,17 @@ a {
 }
 
 .art-banner {
-  grid-column: span 6;
+  grid-column: span 12;
   aspect-ratio: 3 / 1;
 }
 
 .art-half {
-  grid-column: span 3;
+  grid-column: span 6;
   aspect-ratio: 16 / 9;
 }
 
-.art-third {
-  grid-column: span 2;
+.art-quarter {
+  grid-column: span 3;
   aspect-ratio: 1 / 1;
 }
 
@@ -987,7 +987,7 @@ a {
     grid-column: span 2;
   }
 
-  .art-third {
+  .art-quarter {
     grid-column: span 1;
   }
 }
@@ -1031,7 +1031,7 @@ a {
 
   .art-banner,
   .art-half,
-  .art-third {
+  .art-quarter {
     grid-column: span 1;
   }
 

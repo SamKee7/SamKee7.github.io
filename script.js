@@ -243,6 +243,11 @@
       sub: "Fear Factory · Album (1992)"
     },
     {
+      src: "assets/art-rust-in-peace.jpg",
+      title: "Rust in Peace",
+      sub: "Megadeth · Album (1990)"
+    },
+    {
       src: "assets/art-mgla.jpg",
       title: "Exercises in Futility",
       sub: "Mgła · Album (2015)"
